@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#070b16" />
+<meta name="description" content="あまやどりマート — 雨夜街角的日式便利店微缩模型。可自由拖拽、旋转、缩放的三渲二互动场景。" />
+<link rel="icon" href="data:," />
+<title>あまやどりマート · 雨夜の街角</title>
+<style>
+/*__FONTS__*/
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #070b16; }
+body { overscroll-behavior: none; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none;
+  background:
+    radial-gradient(ellipse 70% 60% at 24% 28%, rgba(28,76,96,0.36), transparent 70%),
+    radial-gradient(ellipse 64% 58% at 82% 28%, rgba(78,58,112,0.30), transparent 72%),
+    radial-gradient(ellipse 80% 60% at 52% 68%, rgba(70,48,34,0.22), transparent 72%),
+    linear-gradient(180deg, #050914 0%, #0a1325 42%, #0a1220 100%); }
+/* Before the canvas fades in, a slow breathing night haze keeps the first seconds alive (no text, no controls). */
+body::before { content: ""; position: fixed; inset: -15%; z-index: 0; pointer-events: none; will-change: transform, opacity;
+  background:
+    radial-gradient(circle at 28% 34%, rgba(38,99,122,0.42), transparent 42%),
+    radial-gradient(circle at 76% 38%, rgba(96,66,138,0.30), transparent 44%),
+    radial-gradient(circle at 50% 76%, rgba(132,86,54,0.20), transparent 46%);
+  animation: ambience 5.6s ease-in-out infinite; }
+@keyframes ambience { 0%, 100% { opacity: 0.55; transform: scale(1); } 50% { opacity: 0.95; transform: scale(1.05); } }
+html[data-ready="1"] body::before { animation: none; opacity: 0; transition: opacity 0.6s ease; }
+#stage { position: fixed; inset: 0; width: 100vw; height: 100vh; background: transparent; z-index: 1; }
+#scene { display: block; width: 100%; height: 100%; outline: none; cursor: grab; touch-action: none; opacity: 0; transition: opacity 0.9s ease; }
+html[data-ready="1"] #scene { opacity: 1; }
+#scene:active { cursor: grabbing; }
+@media (prefers-reduced-motion: reduce) { body::before { animation: none; opacity: 0.8; } #scene { transition: none; } html[data-ready="1"] body::before { opacity: 0; transition: none; } }
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="scene" tabindex="0" aria-label="雨夜中的日式便利店街角微缩模型。拖拽旋转，滚轮或双指缩放，右键拖动平移。"></canvas></div>
+<script>
+/*__JS__*/
+</script>
+</body>
+</html>

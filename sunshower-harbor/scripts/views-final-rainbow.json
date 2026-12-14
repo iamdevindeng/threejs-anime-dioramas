@@ -1,0 +1,3 @@
+[
+  {"name":"final-rainbow","live":true,"wait":5700,"eval":"h.resetView(true); h.triggerRainbow(16);"}
+]

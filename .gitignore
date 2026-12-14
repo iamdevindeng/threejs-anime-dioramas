@@ -1,0 +1,7 @@
+node_modules/
+.venv/
+.npm-cache/
+.DS_Store
+amayadori-mart/preview.html
+amayadori-mart/shots/_glyphs.txt
+sunshower-harbor/dist/dev.html
